@@ -1,0 +1,16 @@
+test_10_without_ledger_a_retry_executes_twice (tests.test_outcome_ledger.ContrastTests.test_10_without_ledger_a_retry_executes_twice) ... ok
+test_11_with_ledger_it_executes_once (tests.test_outcome_ledger.ContrastTests.test_11_with_ledger_it_executes_once) ... ok
+test_01_first_call_executes (tests.test_outcome_ledger.RetryTests.test_01_first_call_executes) ... ok
+test_02_replay_does_not_execute_again (tests.test_outcome_ledger.RetryTests.test_02_replay_does_not_execute_again) ... ok
+test_03_failure_is_recorded_as_unknown (tests.test_outcome_ledger.RetryTests.test_03_failure_is_recorded_as_unknown) ... ok
+test_04_unknown_is_never_retried (tests.test_outcome_ledger.RetryTests.test_04_unknown_is_never_retried) ... ok
+test_05_new_key_is_allowed (tests.test_outcome_ledger.RetryTests.test_05_new_key_is_allowed) ... ok
+test_06_clean_failure_may_be_retried (tests.test_outcome_ledger.RetryTests.test_06_clean_failure_may_be_retried) ... ok
+test_07_in_progress_is_refused (tests.test_outcome_ledger.RetryTests.test_07_in_progress_is_refused) ... ok
+test_08_empty_key_rejected (tests.test_outcome_ledger.RetryTests.test_08_empty_key_rejected) ... ok
+test_09_state_survives_reopen (tests.test_outcome_ledger.RetryTests.test_09_state_survives_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.185s
+
+OK

@@ -1,0 +1,31 @@
+==============================================================================
+A. BROKER ONLY  (each attempt uses a fresh permit, as allowed by design)
+==============================================================================
+  1. attempt 1: permit consumed, executor failed   -> RuntimeError
+  2. attempt 2: fresh permit, same action           -> executed
+  -> the protected resource was read 2 times
+  -> the broker cannot tell whether attempt 1 had an effect
+
+==============================================================================
+B. BROKER + OUTCOME LEDGER  (the action carries an idempotency key)
+==============================================================================
+  1. attempt 1: keyed action, executor failed      -> UNKNOWN recorded
+  2. attempt 2: same key                            -> REFUSED (outcome unknown; human review required)
+  3. attempt 3: same key again                      -> REFUSED (outcome unknown; human review required)
+  -> the protected resource was read 1 times
+
+==============================================================================
+C. A SUCCESSFUL ACTION, RETRIED WITH A NEW PERMIT
+==============================================================================
+  1. first attempt                                  -> EXECUTED
+  2. retry                                          -> REPLAYED (returned the recorded outcome)
+  -> executed 1 time(s); the retry returned the recorded outcome
+
+==============================================================================
+CONCLUSION
+==============================================================================
+  The broker alone: one action, two executions.
+  With the ledger: one action, one execution, and an honest UNKNOWN
+  when the outcome cannot be established.
+  The key is carried by the action, not by the permit — which is why a
+  fresh permit does not bypass it.

@@ -1,0 +1,15 @@
+==============================================================================
+UAI-BLOCK v1.1.2 - referans prototip demosu
+tasima: tcp:127.0.0.1:53918
+==============================================================================
+1. yetkili okuma                   GECTI        'UAI-BLOCK T04 TEST\n'
+2. ayni nonce tekrar (replay)      ENGELLENDI   'DENIED'
+3. eski zaman damgasi (-31 sn)     ENGELLENDI   'DENIED'
+4. bilinmeyen kaynak               ENGELLENDI   'DENIED'
+5. yazma islemi                    ENGELLENDI   'DENIED'
+6. bozuk JSON                      ENGELLENDI   'DENIED'
+7. yinelenen anahtar               ENGELLENDI   'DENIED'
+8. fazladan alan                   ENGELLENDI   'DENIED'
+==============================================================================
+beklenen davranis: 7/7 dogru
+not: 8. durumda fazladan alan reddedilir (admin alani kabul edilmez)

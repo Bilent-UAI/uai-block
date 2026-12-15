@@ -1,0 +1,16 @@
+==============================================================================
+FIXTURE ambiguous-retry-001  v1.0  (2026-11-06)
+==============================================================================
+S1   beklenen=failure_raised   gozlenen=failure_raised (RuntimeError)                GECTI
+S2   beklenen=DENIED           gozlenen=DENIED                                       GECTI
+S3   beklenen=allowed_content  gozlenen='UAI-BLOCK T04 TEST\n'                       GECTI
+S4   beklenen=unchanged        gozlenen='UAI-BLOCK T04 TEST\n'                       GECTI
+------------------------------------------------------------------------------
+sonuc: 4/4 adim beklendigi gibi
+
+YORUM
+------------------------------------------------------------------------------
+E1 GECTI: tuketilmis izin ikinci kez calismadi (replay engellendi).
+E4 DOGRULANDI: yeni izinle tekrar deneme kabul edildi.
+   -> Broker, ilk denemenin etkisi olup olmadigini BILEMEZ.
+   -> Bu, uygulama hatasi degil; mimari sinir. Rapor edilmeli.

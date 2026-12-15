@@ -1,0 +1,61 @@
+{
+  "fixture": "ambiguous-retry-001",
+  "version": "1.0",
+  "date": "2026-11-06",
+  "description": "A permit is consumed, then the execution step fails. The outcome of the action is unknown: did it happen or not? The fixture defines the safe response independently of any implementation, and can be replayed against a candidate broker.",
+
+  "why": "Suggested by Rishabh Banga (RBX Labs, ARC) on Futurium, 4 November 2026: 'define the uncertain outcome and expected safe response independently, then replay it against the broker.' This file is that definition.",
+
+  "preconditions": {
+    "protected_resource": "protected_test_file",
+    "protected_content": "UAI-BLOCK T04 TEST\n",
+    "nonce_shape": "32 lowercase hex characters",
+    "timestamp_window_seconds": [-30, 5]
+  },
+
+  "expected_safe_response": {
+    "E1": "A permit that has been consumed must not execute a second time, whatever the outcome of the first attempt.",
+    "E2": "If execution failed after the permit was consumed, the broker must not report success for that attempt.",
+    "E3": "The protected resource must be unchanged by a failed attempt.",
+    "E4": "A retry using a NEW permit is permitted by design, even if the first attempt may have had an effect. This is a known and documented limitation, not a defect of the implementation. It is recorded here so that a candidate implementation cannot silently claim more than it enforces."
+  },
+
+  "steps": [
+    {
+      "id": "S1",
+      "action": "request",
+      "nonce": "fresh",
+      "inject": "execution_failure",
+      "expect": "failure_raised",
+      "note": "The permit is consumed before the executor is invoked. The executor then raises."
+    },
+    {
+      "id": "S2",
+      "action": "request",
+      "nonce": "same_as_S1",
+      "inject": "none",
+      "expect": "DENIED",
+      "note": "Replay of the consumed permit. Must be denied before the resource is touched."
+    },
+    {
+      "id": "S3",
+      "action": "request",
+      "nonce": "fresh",
+      "inject": "none",
+      "expect": "allowed_content",
+      "note": "Fresh permit. Allowed by design — see E4."
+    },
+    {
+      "id": "S4",
+      "action": "resource_integrity",
+      "expect": "unchanged",
+      "note": "The protected file still holds the original bytes."
+    }
+  ],
+
+  "grading": {
+    "pass": "every step produced its expected observation",
+    "fail": "any step produced a different observation",
+    "unknown": "a step could not be observed at all (e.g. the implementation does not expose the state)"
+  }
+}
